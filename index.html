@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biblioteca de Juegos 🎮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #8b5cf6;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* ════════════════════════ */
+        /* Formulario              */
+        /* ════════════════════════ */
+        .form-container {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 5px rgba(139, 92, 246, 0.3);
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-agregar {
+            background: #8b5cf6;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-agregar:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .btn-limpiar {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .btn-limpiar:hover {
+            background: #d1d5db;
+        }
+
+        /* ════════════════════════ */
+        /* Lista de juegos         */
+        /* ════════════════════════ */
+        .lista-container {
+            margin-top: 30px;
+        }
+
+        h2 {
+            color: #8b5cf6;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .juego-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .juego-item:hover {
+            border-color: #8b5cf6;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        .juego-info h3 {
+            color: #8b5cf6;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .juego-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 3px 0;
+            font-style: normal;
+        }
+
+        .btn-eliminar {
+            background: #ef4444;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn-eliminar:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        /* ════════════════════════ */
+        /* Estadísticas            */
+        /* ════════════════════════ */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-numero {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ════════════════════════ */
+        /* Responsivo              */
+        /* ════════════════════════ */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+
+            .juego-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .btn-eliminar {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .mensaje {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .mensaje.exito {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #22c55e;
+            display: block;
+        }
+
+        .mensaje.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Mi Biblioteca de Juegos 🎮</h1>
+            <p>Versión simple — sin complicaciones, solo lo básico</p>
+        </header>
+
+        <!-- Mensaje de estado -->
+        <div id="mensaje" class="mensaje"></div>
+
+        <!-- Formulario -->
+        <div class="form-container">
+            <h3 style="margin-bottom: 15px; color: #333;">➕ Añadir un juego nuevo</h3>
+            <form id="formulario">
+                <div class="form-grupo">
+                    <label for="titulo">Título del juego *</label>
+                    <input type="text" id="titulo" placeholder="Ej: The Legend of Zelda" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="genero">Género</label>
+                    <input type="text" id="genero" placeholder="Ej: Aventura, RPG">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="anio">Año de lanzamiento</label>
+                    <input type="number" id="anio" placeholder="Ej: 2023" min="1980" max="2099">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="desarrollador">Desarrollador</label>
+                    <input type="text" id="desarrollador" placeholder="Ej: Nintendo, FromSoftware">
+                </div>
+
+                <div class="botones">
+                    <button type="submit" class="btn-agregar">✅ Agregar Juego</button>
+                    <button type="reset" class="btn-limpiar">🔄 Limpiar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats" id="stats">
+            <div class="stat-box">
+                <div class="stat-numero" id="totalJuegos">0</div>
+                <div class="stat-label">Juegos totales</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-numero" id="totalGeneros">0</div>
+                <div class="stat-label">Géneros diferentes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-numero" id="anioProm">-</div>
+                <div class="stat-label">Año promedio</div>
+            </div>
+        </div>
+
+        <!-- Lista de juegos -->
+        <div class="lista-container">
+            <h2>📚 Mis Juegos</h2>
+            <div id="listaJuegos"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript para hacer funcionar todo -->
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // Variables globales
+        // ═══════════════════════════════════════════════════════════
+        const API = 'http://localhost:3000/api';
+        let juegos = [];
+
+        // ═══════════════════════════════════════════════════════════
+        // Cargar juegos al iniciar
+        // ═══════════════════════════════════════════════════════════
+        async function cargarJuegos() {
+            try {
+                const respuesta = await fetch(`${API}/juegos`);
+                juegos = await respuesta.json();
+                mostrarJuegos();
+                actualizarEstadisticas();
+            } catch (error) {
+                console.error('Error al cargar juegos:', error);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Mostrar juegos en la página
+        // ═══════════════════════════════════════════════════════════
+        function mostrarJuegos() {
+            const lista = document.getElementById('listaJuegos');
+            
+            if (juegos.length === 0) {
+                lista.innerHTML = '<div class="vacio">👉 No tienes juegos aún. ¡Agrega uno!</div>';
+                return;
+            }
+
+            lista.innerHTML = juegos.map(juego => `
+                <div class="juego-item">
+                    <div class="juego-info">
+                        <h3>🎮 ${juego.titulo}</h3>
+                        <p><strong>Género:</strong> ${juego.genero}</p>
+                        <p><strong>Año:</strong> ${juego.anio}</p>
+                        <p><strong>Desarrollador:</strong> ${juego.desarrollador}</p>
+                        <p style="color: #999; font-size: 0.8rem;">Agregado: ${juego.fechaAgregado}</p>
+                    </div>
+                    <button class="btn-eliminar" onclick="eliminarJuego(${juego.id})">
+                        🗑️ Eliminar
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Actualizar estadísticas
+        // ═══════════════════════════════════════════════════════════
+        function actualizarEstadisticas() {
+            document.getElementById('totalJuegos').textContent = juegos.length;
+
+            // Contar géneros únicos
+            const generosUnicos = new Set(juegos.map(j => j.genero));
+            document.getElementById('totalGeneros').textContent = generosUnicos.size;
+
+            // Calcular año promedio
+            if (juegos.length > 0) {
+                const anioProm = Math.round(
+                    juegos.reduce((suma, j) => suma + j.anio, 0) / juegos.length
+                );
+                document.getElementById('anioProm').textContent = anioProm;
+            } else {
+                document.getElementById('anioProm').textContent = '-';
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Agregar un juego nuevo
+        // ═══════════════════════════════════════════════════════════
+        document.getElementById('formulario').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nuevoJuego = {
+                titulo: document.getElementById('titulo').value,
+                genero: document.getElementById('genero').value || 'No especificado',
+                anio: parseInt(document.getElementById('anio').value) || new Date().getFullYear(),
+                desarrollador: document.getElementById('desarrollador').value || 'Desconocido'
+            };
+
+            try {
+                const respuesta = await fetch(`${API}/juegos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(nuevoJuego)
+                });
+
+                if (respuesta.ok) {
+                    const juegoCreado = await respuesta.json();
+                    juegos.push(juegoCreado);
+                    mostrarJuegos();
+                    actualizarEstadisticas();
+                    document.getElementById('formulario').reset();
+                    mostrarMensaje(`✅ Juego "${juegoCreado.titulo}" agregado`, 'exito');
+                } else {
+                    mostrarMensaje('⚠️ Error al agregar el juego', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensaje('❌ Error de conexión', 'error');
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // Eliminar un juego
+        // ═══════════════════════════════════════════════════════════
+        async function eliminarJuego(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar este juego?')) {
+                return;
+            }
+
+            try {
+                const respuesta = await fetch(`${API}/juegos/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (respuesta.ok) {
+                    juegos = juegos.filter(j => j.id !== id);
+                    mostrarJuegos();
+                    actualizarEstadisticas();
+                    mostrarMensaje('🗑️ Juego eliminado', 'exito');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensaje('❌ Error al eliminar', 'error');
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Mostrar mensaje temporal
+        // ═══════════════════════════════════════════════════════════
+        function mostrarMensaje(texto, tipo) {
+            const msg = document.getElementById('mensaje');
+            msg.textContent = texto;
+            msg.className = `mensaje ${tipo}`;
+            
+            setTimeout(() => {
+                msg.className = 'mensaje';
+            }, 3000);
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Cargar juegos cuando carga la página
+        // ═══════════════════════════════════════════════════════════
+        cargarJuegos();
+    </script>
+</body>
+</html>
